@@ -1,4 +1,5 @@
 import unittest
+import warnings
 from types import SimpleNamespace
 
 from markupsafe import Markup, escape
@@ -54,6 +55,19 @@ class UseConcatJoinMixin:
 
 
 class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
+    def test_compile_messages_without_deprecated_ast_location_arguments(self):
+        resource = FtlResource("foo = Foo\n")
+        with warnings.catch_warnings():
+            warnings.filterwarnings(
+                "error",
+                message=r".*__init__ got an unexpected keyword argument '(lineno|col_offset)'",
+                category=DeprecationWarning,
+            )
+            output = compile_messages(self.locale, [resource])
+
+        self.assertEqual(output.errors, [])
+        self.assertEqual(output.message_functions["foo"]({}, []), "Foo")
+
     def test_single_string_literal(self):
         code, errs = compile_messages_to_python(
             """
