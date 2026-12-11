@@ -1,9 +1,7 @@
 include *.py
 include *.txt
-include *.md
 include *.rst
 include *.sh
-include *.yml
 include *.yaml
 include LICENSE
 include tox.ini
@@ -16,6 +14,5 @@ include docs/*.txt
 recursive-include tests *.py
 recursive-include tools *.md
 recursive-include tools *.py
-recursive-include tools *.txt
 recursive-include tools *.ftl
 prune docs/_build
