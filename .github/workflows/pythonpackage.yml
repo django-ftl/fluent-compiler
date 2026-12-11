@@ -36,10 +36,10 @@ jobs:
 
     - name: Install dependencies
       run: |
-        uv sync
+        uv sync --locked
     - name: Test with pytest
       run: |
-        uv run pytest
+        uv run --locked pytest
 
 
   linters:
