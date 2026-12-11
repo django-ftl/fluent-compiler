@@ -316,10 +316,12 @@ class TestFluentDate(unittest.TestCase):
         self.assertIs(f1, f2)
 
     def test_copy_attributes(self):
-        f1 = fluent_date(self.a_date, dateStyle="long", hour12=False)
+        with self.assertWarnsRegex(UserWarning, "FluentDateType option hour12 is not yet supported"):
+            f1 = fluent_date(self.a_date, dateStyle="long", hour12=False)
         self.assertEqual(f1.options.dateStyle, "long")
 
-        f2 = fluent_date(f1, hour12=False)
+        with self.assertWarnsRegex(UserWarning, "FluentDateType option hour12 is not yet supported"):
+            f2 = fluent_date(f1, hour12=False)
 
         # Check we copied other attributes:
         self.assertEqual(f2.options.dateStyle, "long")
