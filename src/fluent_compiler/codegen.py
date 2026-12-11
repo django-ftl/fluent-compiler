@@ -4,7 +4,6 @@ Utilities for doing Python code generation
 
 from __future__ import annotations
 
-import decimal
 import keyword
 import platform
 import re
@@ -100,7 +99,7 @@ class CodeGenAst(ABC):
     def as_ast(self) -> py_ast.AST:
         raise NotImplementedError(f"{self.__class__!r}.as_ast()")
 
-    child_elements: list[str] = NotImplemented
+    child_elements: tuple[str, ...] = NotImplemented
 
 
 class CodeGenAstList(ABC):
@@ -113,7 +112,7 @@ class CodeGenAstList(ABC):
     def as_ast_list(self, allow_empty: bool = True) -> list[py_ast.stmt]:
         raise NotImplementedError(f"{self.__class__!r}.as_ast_list()")
 
-    child_elements: list[str] = NotImplemented
+    child_elements: tuple[str, ...] = NotImplemented
 
 
 CodeGenAstType: TypeAlias = CodeGenAst | CodeGenAstList
@@ -275,7 +274,9 @@ def cleanup_name(name: str) -> str:
 
 
 class Statement(CodeGenAst):
-    pass
+    @abstractmethod
+    def as_ast(self) -> py_ast.stmt:
+        raise NotImplementedError(f"{self.__class__!r}.as_ast()")
 
 
 @runtime_checkable
@@ -314,7 +315,7 @@ class Block(CodeGenAstList):
         self.parent_block = parent_block
 
     def as_ast_list(self, allow_empty: bool = True) -> list[py_ast.stmt]:
-        retval = []
+        retval: list[py_ast.stmt] = []
         for s in self.statements:
             if isinstance(s, CodeGenAstList):
                 retval.extend(s.as_ast_list(allow_empty=True))
@@ -596,7 +597,7 @@ class String(Expression):
 class Number(Expression):
     child_elements = ()
 
-    def __init__(self, number: float | decimal.Decimal):
+    def __init__(self, number: float):
         self.number = number
         self.type = type(number)
 
