@@ -2,6 +2,7 @@
 
 set -x
 
+uv sync
 pytest || exit 1
 
 
@@ -13,7 +14,7 @@ find src docs tests -type d | xargs chmod ugo+rx
 uv build --sdist --wheel || exit 1
 uv publish  || exit 1
 
-VERSION=$(uv pip show fluent-compiler | grep 'Version: ' | cut -f 2 -d ' ' | tr -d '\n') || exit 1
+VERSION=v$(uv pip show fluent-compiler | grep 'Version: ' | cut -f 2 -d ' ' | tr -d '\n') || exit 1
 
 git tag $VERSION || exit 1
 git push || exit 1
