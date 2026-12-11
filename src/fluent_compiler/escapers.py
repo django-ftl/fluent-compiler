@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Sequence
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final, Generic, TypeVar
 
-from attr import dataclass
 from typing_extensions import Protocol, runtime_checkable
 
 if TYPE_CHECKING:
