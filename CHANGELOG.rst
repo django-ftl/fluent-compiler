@@ -4,7 +4,8 @@ Changelog
 fluent_compiler 1.2 (unreleased)
 --------------------------------
 
-* Dropped Python 3.7 support
+* Dropped support for Python 3.7 to 3.10
+* Added support for Python 3.13 to 3.15
 * Compiler performance improvements - thanks `@leamingrad <https://github.com/leamingrad>`_.
 * Switched from `attrs <https://www.attrs.org/en/stable/index.html>`_ to stdlib
   `dataclasses <https://docs.python.org/3/library/dataclasses.html>`_, and added
