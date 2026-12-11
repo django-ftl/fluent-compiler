@@ -1,7 +1,8 @@
 [project]
 name = "fluent-compiler"
 description = "Blazing fast implementation of Fluent localization language."
-license = {text = "APL 2"}
+license = "Apache-2.0"
+license-files = ["LICENSE"]
 authors = [
     { name = "Luke Plant", email = "luke@lukeplant.me.uk" }
 ]
@@ -17,7 +18,6 @@ keywords = [
 classifiers = [
   "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
-  "License :: OSI Approved :: Apache Software License",
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.11",
@@ -53,7 +53,7 @@ file = "README.rst"
 content-type = "text/x-rst"
 
 [build-system]
-requires = ["setuptools>=61.2"]
+requires = ["setuptools>=77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]

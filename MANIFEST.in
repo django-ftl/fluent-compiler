@@ -2,7 +2,6 @@ include *.txt
 include *.rst
 include *.sh
 include *.yaml
-include LICENSE
 include tox.ini
 include .editorconfig
 recursive-include docs *.bat
