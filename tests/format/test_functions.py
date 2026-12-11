@@ -243,26 +243,26 @@ class TestKeywordArgs(unittest.TestCase):
         )
 
     def test_defaults(self):
-        val, errs = self.bundle.format("pass-arg", {})
+        _val, errs = self.bundle.format("pass-arg", {})
         self.assertEqual(self.args_passed, [("a", None, "default")])
         self.assertEqual(errs, [])
 
     def test_pass_kwarg1(self):
-        val, errs = self.bundle.format("pass-kwarg1", {})
+        _val, errs = self.bundle.format("pass-kwarg1", {})
         self.assertEqual(self.args_passed, [("a", 1, "default")])
         self.assertEqual(errs, [])
 
     def test_pass_kwarg2(self):
-        val, errs = self.bundle.format("pass-kwarg2", {})
+        _val, errs = self.bundle.format("pass-kwarg2", {})
         self.assertEqual(self.args_passed, [("a", None, "other")])
         self.assertEqual(errs, [])
 
     def test_pass_kwargs(self):
-        val, errs = self.bundle.format("pass-kwargs", {})
+        _val, errs = self.bundle.format("pass-kwargs", {})
         self.assertEqual(self.args_passed, [("a", 1, "other")])
         self.assertEqual(errs, [])
 
     def test_missing_arg(self):
-        val, errs = self.bundle.format("pass-user-arg", {})
+        _val, errs = self.bundle.format("pass-user-arg", {})
         self.assertEqual(self.args_passed, [(FluentNone("arg"), None, "default")])
         self.assertEqual(len(errs), 1)

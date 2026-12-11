@@ -55,7 +55,7 @@ class TestFluentBundle(unittest.TestCase):
         val, errs = bundle.format("foo")
         self.assertEqual(val, "Foo")
 
-        val, errs = bundle.format("foo", {})
+        val, _errs = bundle.format("foo", {})
         self.assertEqual(val, "Foo")
 
     def test_format_missing(self):
@@ -176,7 +176,7 @@ class TestFluentBundle(unittest.TestCase):
             ("secondfile.ftl", "bar", 3),
         ]:
             try:
-                val, errs = bundle.format(msg_id, {"arg": BadType(0)})
+                _val, _errs = bundle.format(msg_id, {"arg": BadType(0)})
             except ZeroDivisionError:
                 tb = traceback.format_exc()
                 # We don't get line numbers, but we can at least display the

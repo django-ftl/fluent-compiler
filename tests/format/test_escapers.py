@@ -179,7 +179,7 @@ def html_escaping_bundle() -> FluentBundle:
 
 
 def test_html_select_false(html_escaping_bundle: FluentBundle):
-    val, errs = html_escaping_bundle.format("not-html-message")
+    val, _errs = html_escaping_bundle.format("not-html-message")
     assertTypeAndValueEqual(val, "x < y")
 
 
@@ -308,7 +308,7 @@ def test_plain_variant_from_html(html_escaping_bundle: FluentBundle):
 
 
 def test_use_isolating(html_escaping_bundle: FluentBundle):
-    val, errs = html_escaping_bundle.format(
+    val, _errs = html_escaping_bundle.format(
         "attribute-argument-html", {"url": "http://example.com", "place": "A Place"}
     )
     assertTypeAndValueEqual(val, Markup('A <a href="http://example.com">link to A Place</a>'))
@@ -395,7 +395,7 @@ def test_strip_markdown():
 
 
 def test_md_select_false(markdown_escaping_bundle: FluentBundle):
-    val, errs = markdown_escaping_bundle.format("not-md-message")
+    val, _errs = markdown_escaping_bundle.format("not-md-message")
     assert val == "**some text**"
 
 

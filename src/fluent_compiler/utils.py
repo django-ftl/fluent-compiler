@@ -90,11 +90,11 @@ def inspect_function_args(function: Callable, name: str, errors: list[Any]) -> F
         AnyArg
         if any(p.kind == inspect.Parameter.VAR_POSITIONAL for p in parameters)
         else len(
-            list(
+            [
                 p
                 for p in parameters
                 if p.default == inspect.Parameter.empty and p.kind == inspect.Parameter.POSITIONAL_OR_KEYWORD
-            )
+            ]
         )
     )
 

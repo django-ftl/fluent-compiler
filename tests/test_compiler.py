@@ -601,7 +601,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         self.assertEqual(errs, [])
 
     def test_term_inline(self):
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
            -term = Term
            message = Message { -term }
@@ -969,7 +969,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         )
 
     def test_parameterized_terms_inlined_for_string(self):
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
             -thing = { $article ->
                   *[definite] the thing
@@ -993,7 +993,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         )
 
     def test_parameterized_terms_inlined_for_number(self):
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
             -thing = { $count ->
                    [1] a thing
@@ -1017,7 +1017,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         )
 
     def test_parameterized_terms_inlined_with_complex_selector(self):
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
             -brand = Cool Thing
                 .status = { $version ->
@@ -1043,7 +1043,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
     def test_message_call_from_inside_term(self):
         # This might get removed sometime, but for now it is a corner case we
         # need to cover.
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
             outer-message = { -term(a: 1, b: "hello") }
             -term = Term { inner-message }
@@ -1201,7 +1201,7 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         )
 
     def test_unused_assignments(self):
-        code, errs = compile_messages_to_python(
+        code, _errs = compile_messages_to_python(
             """
             foo = { $arg ->
                [0]     Zero
@@ -1248,7 +1248,7 @@ class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
         return compile_messages_to_python(code, self.locale, escapers=self.escapers, **kwargs)
 
     def test_argument(self):
-        code, errs = self.compile_messages(
+        code, _errs = self.compile_messages(
             """
             foo-html = { $arg }
         """
@@ -1276,7 +1276,7 @@ class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
         )
 
     def test_single_text_element(self):
-        code, errs = self.compile_messages(
+        code, _errs = self.compile_messages(
             """
             foo-html = <b>Some HTML</b>
         """
@@ -1291,7 +1291,7 @@ class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
 
     def test_reference_to_same_escaper(self):
         # Test we eliminate the unnecessary escaper_0__escape call in the calling code
-        code, errs = self.compile_messages(
+        code, _errs = self.compile_messages(
             """
             foo-html = <b>Some HTML</b>
             bar-html = { foo-html }
@@ -1309,7 +1309,7 @@ class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
         )
 
     def test_reference_to_same_escaper_term(self):
-        code, errs = self.compile_messages(
+        code, _errs = self.compile_messages(
             """
             -term-html = <b>Some HTML</b>
             foo-html = { -term-html }
@@ -1324,7 +1324,7 @@ class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
         )
 
     def test_term_inlining_with_escaping(self):
-        code, errs = self.compile_messages(
+        code, _errs = self.compile_messages(
             """
             -term-html = <b>Some HTML</b>
             foo-html = Hello { -term-html }

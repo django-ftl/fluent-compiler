@@ -4,7 +4,7 @@ import warnings
 from dataclasses import dataclass
 from datetime import date, datetime, tzinfo
 from decimal import Decimal
-from typing import Any, Literal, get_args, overload
+from typing import Any, Literal, Self, get_args, overload
 
 import pytz
 from babel.core import Locale
@@ -104,7 +104,7 @@ class NumberFormatOptions:
 class FluentNumber(FluentType):
     default_number_format_options = NumberFormatOptions()
 
-    def __new__(cls: type[FluentNumber], value: Decimal | float | FluentFloat, **kwargs) -> FluentNumber:
+    def __new__(cls, value: Decimal | float | FluentFloat, **kwargs) -> Self:
         self = super().__new__(cls, value)
         return self._init(value, kwargs)
 

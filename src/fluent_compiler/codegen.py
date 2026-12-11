@@ -764,11 +764,11 @@ class FunctionCall(Expression):
         if self.function_name in SENSITIVE_FUNCTIONS:
             raise AssertionError(f"Disallowing call to '{self.function_name}'")
 
-        for name in self.kwargs.keys():
+        for name in self.kwargs:
             if not allowable_keyword_arg_name(name):
                 raise AssertionError(f"Expected {name} to be a valid Fluent NamedArgument name")
 
-        if any(not allowable_name(name) for name in self.kwargs.keys()):
+        if any(not allowable_name(name) for name in self.kwargs):
             # This branch covers function arg names like 'foo-bar', which are
             # allowable in Fluent, but not normally in Python. We work around
             # this using `my_function(**{'foo-bar': baz})` syntax.

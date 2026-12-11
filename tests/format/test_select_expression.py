@@ -67,7 +67,7 @@ class TestSelectExpressionWithStrings(unittest.TestCase):
         """
             ),
         )
-        val, errs = bundle.format("foo", {"arg": "a"})
+        val, _errs = bundle.format("foo", {"arg": "a"})
         self.assertEqual(val, "A")
 
     def test_string_selector_with_plural_categories(self):
@@ -145,15 +145,15 @@ class TestSelectExpressionWithNumbers(unittest.TestCase):
         self.assertEqual(errs, [FluentReferenceError("<string>:12:9: Unknown external: num")])
 
     def test_with_argument_int(self):
-        val, errs = self.bundle.format("baz", {"num": 1})
+        val, _errs = self.bundle.format("baz", {"num": 1})
         self.assertEqual(val, "B")
 
     def test_with_argument_float(self):
-        val, errs = self.bundle.format("baz", {"num": 1.0})
+        val, _errs = self.bundle.format("baz", {"num": 1.0})
         self.assertEqual(val, "B")
 
     def test_with_float(self):
-        val, errs = self.bundle.format("qux", {})
+        val, _errs = self.bundle.format("qux", {})
         self.assertEqual(val, "B")
 
 

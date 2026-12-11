@@ -233,7 +233,7 @@ def _parse_resources(
     ftl_resources: Sequence[FtlResource],
 ) -> tuple[Mapping[str, TermOrMessage], list[CompilationErrorItem]]:
     parsing_issues = []
-    output_dict = dict()
+    output_dict = {}
     for ftl_resource in ftl_resources:
         parser = FluentParser()
         resource = parser.parse(ftl_resource.text)

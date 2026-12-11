@@ -78,6 +78,6 @@ class DefaultAstArgs(TypedDict):
 
 DEFAULT_AST_ARGS: DefaultAstArgs = {"lineno": 1, "col_offset": 1}
 # Some AST types have different requirements:
-DEFAULT_AST_ARGS_MODULE = dict()
-DEFAULT_AST_ARGS_ADD = dict()
-DEFAULT_AST_ARGS_ARGUMENTS = dict()
+DEFAULT_AST_ARGS_MODULE = {}
+DEFAULT_AST_ARGS_ADD = {}
+DEFAULT_AST_ARGS_ARGUMENTS = {}
