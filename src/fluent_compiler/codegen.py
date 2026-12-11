@@ -855,7 +855,7 @@ class DictLookup(Expression):
     def as_ast(self) -> py_ast.expr:
         return py_ast.Subscript(
             value=self.lookup_obj.as_ast(),
-            slice=py_ast.subscript_slice_object(self.lookup_arg.as_ast()),
+            slice=self.lookup_arg.as_ast(),
             ctx=py_ast.Load(),
             **DEFAULT_AST_ARGS,
         )

@@ -24,8 +24,7 @@ If a new Python version changes/breaks the AST for existing features, the proces
 
 """
 import ast
-import sys
-from typing import TypedDict, TypeVar
+from typing import TypedDict
 
 # This is a very limited subset of Python AST:
 # - only the things needed by codegen.py
@@ -41,7 +40,6 @@ Eq = ast.Eq
 ExceptHandler = ast.ExceptHandler
 Expr = ast.Expr
 If = ast.If
-Index = ast.Index
 List = ast.List
 Load = ast.Load
 Module = ast.Module
@@ -82,16 +80,3 @@ DEFAULT_AST_ARGS: DefaultAstArgs = {"lineno": 1, "col_offset": 1}
 DEFAULT_AST_ARGS_MODULE = dict()
 DEFAULT_AST_ARGS_ADD = dict()
 DEFAULT_AST_ARGS_ARGUMENTS = dict()
-
-T = TypeVar("T")
-
-
-if sys.version_info < (3, 9):
-    # Old versions need an `Index` object here:
-    def subscript_slice_object(value: T) -> T:
-        return ast.Index(value, **DEFAULT_AST_ARGS)
-
-else:
-    # New versions need nothing.
-    def subscript_slice_object(value: T) -> T:
-        return value
