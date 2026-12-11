@@ -104,11 +104,11 @@ class NumberFormatOptions:
 class FluentNumber(FluentType):
     default_number_format_options = NumberFormatOptions()
 
-    def __new__(cls: type[FluentNumber], value: Decimal | float | FluentFloat | int, **kwargs) -> FluentNumber:
+    def __new__(cls: type[FluentNumber], value: Decimal | float | FluentFloat, **kwargs) -> FluentNumber:
         self = super().__new__(cls, value)
         return self._init(value, kwargs)
 
-    def _init(self, value: Decimal | float | FluentNumber | int, kwargs: dict[str, int | str | bool]) -> FluentNumber:
+    def _init(self, value: Decimal | float | FluentNumber, kwargs: dict[str, int | str | bool]) -> FluentNumber:
         self.options = merge_options(
             NumberFormatOptions,
             getattr(value, "options", self.default_number_format_options),
@@ -212,8 +212,7 @@ def merge_options(
     options_class: type[DateFormatOptions],
     base: DateFormatOptions | None,
     kwargs: dict[str, int | str | bool],
-) -> DateFormatOptions:
-    ...
+) -> DateFormatOptions: ...
 
 
 @overload
@@ -221,12 +220,11 @@ def merge_options(
     options_class: type[NumberFormatOptions],
     base: NumberFormatOptions | None,
     kwargs: dict[str, int | str | bool],
-) -> NumberFormatOptions:
-    ...
+) -> NumberFormatOptions: ...
 
 
 def merge_options(
-    options_class: type[DateFormatOptions] | type[NumberFormatOptions],
+    options_class: type[DateFormatOptions | NumberFormatOptions],
     base: DateFormatOptions | NumberFormatOptions | None,
     kwargs: dict[str, int | str | bool],
 ) -> DateFormatOptions | NumberFormatOptions:
@@ -249,7 +247,7 @@ def merge_options(
     # have validators defined for the fields.
     kwarg_options = options_class(**kwargs)  # type: ignore[reportArgumenType]
     # Then merge, using only the ones explicitly given as keyword params.
-    for k in kwargs.keys():
+    for k in kwargs:
         setattr(retval, k, getattr(kwarg_options, k))
 
     return retval

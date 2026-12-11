@@ -89,8 +89,8 @@ def do_dummy_translation(pot_file, po_file):
             # extra header stuff:
             output.append(r'''"Language: pl\n"''')
             output.append(
-                r'''"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>=14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"'''  # noqa:E501
-            )  # noqa
+                r'''"Plural-Forms: nplurals=4; plural=(n==1 ? 0 : (n%10>=2 && n%10<=4) && (n%100<12 || n%100>=14) ? 1 : n!=1 && (n%10>=0 && n%10<=1) || (n%10>=5 && n%10<=9) || (n%100>=12 && n%100<=14) ? 2 : 3);\n"'''
+            )
 
     with open(po_file, "w") as f:
         f.write("\n".join(output))
@@ -130,7 +130,7 @@ def test_single_string_gettext(gettext_translations, benchmark):
         "Hello I am a single string literal",
     )
     assert result == "Hello I am a single string literal in Polish"
-    assert type(result) is str  # noqa: E721
+    assert type(result) is str
 
 
 def test_single_string_fluent_interpreter_cached(interpreting_fluent_bundle, benchmark):
@@ -140,7 +140,7 @@ def test_single_string_fluent_interpreter_cached(interpreting_fluent_bundle, ben
     message_val = interpreting_fluent_bundle.get_message("single-string-literal").value
     result = benchmark(interpreting_fluent_bundle.format_pattern, message_val)
     assert result[0] == "Hello I am a single string literal in Polish"
-    assert type(result[0]) is str  # noqa: E721
+    assert type(result[0]) is str
 
 
 def test_single_string_fluent_interpreter(interpreting_fluent_bundle, benchmark):
@@ -151,13 +151,13 @@ def test_single_string_fluent_interpreter(interpreting_fluent_bundle, benchmark)
         )
     )
     assert result[0] == "Hello I am a single string literal in Polish"
-    assert type(result[0]) is str  # noqa: E721
+    assert type(result[0]) is str
 
 
 def test_single_string_fluent_compiler(compiling_fluent_bundle, benchmark):
     result = benchmark(compiling_fluent_bundle.format, "single-string-literal")
     assert result[0] == "Hello I am a single string literal in Polish"
-    assert type(result[0]) is str  # noqa: E721
+    assert type(result[0]) is str
 
 
 def test_single_interpolation_gettext(gettext_translations, benchmark):
@@ -166,7 +166,7 @@ def test_single_interpolation_gettext(gettext_translations, benchmark):
     args = {"username": "Mary"}
     result = benchmark(lambda: t("Hello %(username)s, welcome to our website!") % args)
     assert result == "Hello Mary, welcome to our website! in Polish"
-    assert type(result) is str  # noqa: E721
+    assert type(result) is str
 
 
 def test_single_interpolation_fluent_interpreter(interpreting_fluent_bundle, benchmark):
@@ -177,14 +177,14 @@ def test_single_interpolation_fluent_interpreter(interpreting_fluent_bundle, ben
         )
     )
     assert result[0] == "Hello Mary, welcome to our website! in Polish"
-    assert type(result[0]) is str  # noqa: E721
+    assert type(result[0]) is str
 
 
 def test_single_interpolation_fluent_compiler(compiling_fluent_bundle, benchmark):
     args = {"username": "Mary"}
     result = benchmark(compiling_fluent_bundle.format, "single-interpolation", args)
     assert result[0] == "Hello Mary, welcome to our website! in Polish"
-    assert type(result[0]) is str  # noqa: E721
+    assert type(result[0]) is str
 
 
 def test_plural_form_select_gettext(gettext_translations, benchmark):
@@ -192,7 +192,7 @@ def test_plural_form_select_gettext(gettext_translations, benchmark):
     t = unicode_ngettext_method(gettext_translations)
 
     def f():
-        for i in range(0, 10):
+        for i in range(10):
             t("There is %(count)d thing", "There are %(count)d things", i)
 
     benchmark(f)
@@ -200,7 +200,7 @@ def test_plural_form_select_gettext(gettext_translations, benchmark):
 
 def test_plural_form_select_fluent_compiler(compiling_fluent_bundle, benchmark):
     def f():
-        for i in range(0, 10):
+        for i in range(10):
             compiling_fluent_bundle.format("plural-form-select", {"count": i})
 
     benchmark(f)
@@ -208,7 +208,7 @@ def test_plural_form_select_fluent_compiler(compiling_fluent_bundle, benchmark):
 
 def test_plural_form_select_fluent_interpreter(interpreting_fluent_bundle, benchmark):
     def f():
-        for i in range(0, 10):
+        for i in range(10):
             interpreting_fluent_bundle.format_pattern(
                 interpreting_fluent_bundle.get_message("plural-form-select").value,
                 {"count": i},

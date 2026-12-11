@@ -1,9 +1,9 @@
 # Runtime functions for compiled messages
 from __future__ import annotations
 
+from collections.abc import Callable
 from datetime import date, datetime
 from decimal import Decimal
-from typing import Callable
 
 from babel.core import Locale
 
@@ -11,14 +11,14 @@ from .errors import FluentCyclicReferenceError, FluentFormatError, FluentReferen
 from .types import FluentNone, FluentType, fluent_date, fluent_number
 
 __all__ = [
-    "handle_argument_with_escaper",
-    "handle_output_with_escaper",
-    "handle_argument",
-    "handle_output",
     "FluentCyclicReferenceError",
-    "FluentReferenceError",
     "FluentFormatError",
     "FluentNone",
+    "FluentReferenceError",
+    "handle_argument",
+    "handle_argument_with_escaper",
+    "handle_output",
+    "handle_output_with_escaper",
 ]
 
 

@@ -4,7 +4,8 @@ import builtins
 import inspect
 import keyword
 import re
-from typing import TYPE_CHECKING, Any, Callable, List, Tuple, TypeVar, Union
+from collections.abc import Callable
+from typing import TYPE_CHECKING, Any, TypeVar
 
 from fluent.syntax.ast import Attribute, Message, MessageReference, Span, Term, TermReference
 
@@ -68,7 +69,7 @@ def allowable_name(ident: str, for_method: bool = False, allow_builtin: bool = F
     return True
 
 
-FunctionArgSpec: TypeAlias = Tuple[Union[int, AnyArgType], Union[List[str], AnyArgType]]
+FunctionArgSpec: TypeAlias = tuple[int | AnyArgType, list[str] | AnyArgType]
 
 
 def inspect_function_args(function: Callable, name: str, errors: list[Any]) -> FunctionArgSpec:

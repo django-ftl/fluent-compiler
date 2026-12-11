@@ -1,6 +1,6 @@
 import operator
+from collections.abc import Sequence
 from functools import reduce
-from typing import Sequence
 
 import pytest
 from bs4 import BeautifulSoup
@@ -61,7 +61,7 @@ class Markdown:
         return Markdown(self.text + other.text)
 
     def __repr__(self):
-        return f"Markdown({repr(self.text)})"
+        return f"Markdown({self.text!r})"
 
 
 class LiteralMarkdown(Markdown):
@@ -227,7 +227,7 @@ def test_html_compound_message(html_escaping_bundle: FluentBundle):
     val, errs = html_escaping_bundle.format("compound-message-html", {"arg": "Jack & Jill"})
     assertTypeAndValueEqual(
         val,
-        Markup("A message about Jack &amp; Jill. " "This <b>thing</b> is called Jack &amp; Jill."),
+        Markup("A message about Jack &amp; Jill. This <b>thing</b> is called Jack &amp; Jill."),
     )
     assert errs == []
 
@@ -385,16 +385,13 @@ def markdown_escaping_bundle() -> FluentBundle:
 
 def test_strip_markdown():
     assert StrippedMarkdown("**Some bolded** and __italic__ text") == Markdown("Some bolded and italic text")
-    assert (
-        StrippedMarkdown(
-            """
+    assert StrippedMarkdown(
+        """
 
 > A quotation
 > about something
         """
-        )
-        == Markdown("\nA quotation\nabout something\n")
-    )
+    ) == Markdown("\nA quotation\nabout something\n")
 
 
 def test_md_select_false(markdown_escaping_bundle: FluentBundle):
@@ -434,7 +431,7 @@ def test_included_plain(markdown_escaping_bundle: FluentBundle):
 
 def test_md_compound_message(markdown_escaping_bundle: FluentBundle):
     val, errs = markdown_escaping_bundle.format("compound-message-md", {"arg": "**Jack & Jill**"})
-    assert val == Markdown("A message about Jack & Jill. " "This **thing** is called Jack & Jill.")
+    assert val == Markdown("A message about Jack & Jill. This **thing** is called Jack & Jill.")
     assert errs == []
 
 

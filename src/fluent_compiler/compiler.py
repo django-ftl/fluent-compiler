@@ -6,15 +6,15 @@ import builtins
 import contextlib
 import dataclasses
 import decimal
+from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import singledispatch
-from typing import Any, Callable, ContextManager, Generator, Iterable, Mapping, Sequence, Tuple, Union
+from typing import Any, ContextManager, TypeGuard, Union
 
 import babel
 import babel.plural
 from fluent.syntax import FluentParser
 from fluent.syntax import ast as fl_ast
-from typing_extensions import TypeGuard
 
 from fluent_compiler.source import FtlSource
 
@@ -101,11 +101,11 @@ class CurrentEnvironment:
 
 NumberType: TypeAlias = Union[float, decimal.Decimal]
 
-PluralFormFunc: TypeAlias = Callable[[NumberType], Union[str, None]]
+PluralFormFunc: TypeAlias = Callable[[NumberType], str | None]
 
-MessageFunc: TypeAlias = Callable[[Union[dict, None], list], str]
+MessageFunc: TypeAlias = Callable[[dict | None, list], str]
 
-CompilationErrorItem: TypeAlias = Tuple[Union[str, None], Exception]
+CompilationErrorItem: TypeAlias = tuple[str | None, Exception]
 
 
 @dataclass
@@ -410,7 +410,7 @@ def messages_to_module(
 
 
 def get_message_function_ast(
-    message_dict: Mapping[str, TermOrMessage]
+    message_dict: Mapping[str, TermOrMessage],
 ) -> Iterable[tuple[str, fl_ast.Attribute | fl_ast.Message]]:
     for msg_id, msg in message_dict.items():
         if isinstance(msg, fl_ast.Term):
@@ -1328,14 +1328,13 @@ def resolve_select_expression_statically(
                 found = variant
                 break
         elif key_number_value is not None:
-            if isinstance(variant.key, fl_ast.NumberLiteral) and key_number_value == numeric_to_native(
-                variant.key.value
-            ):
-                found = variant
-                break
-            elif (
-                isinstance(variant.key, fl_ast.Identifier)
-                and compiler_env.plural_form_function(key_number_value) == variant.key.name
+            if (
+                isinstance(variant.key, fl_ast.NumberLiteral)
+                and key_number_value == numeric_to_native(variant.key.value)
+                or (
+                    isinstance(variant.key, fl_ast.Identifier)
+                    and compiler_env.plural_form_function(key_number_value) == variant.key.name
+                )
             ):
                 found = variant
                 break

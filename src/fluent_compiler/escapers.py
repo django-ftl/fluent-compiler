@@ -1,6 +1,7 @@
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Callable, Final, Generic, Sequence, TypeVar
+from collections.abc import Callable, Sequence
+from typing import TYPE_CHECKING, Final, Generic, TypeVar
 
 from attr import dataclass
 from typing_extensions import Protocol, runtime_checkable
@@ -40,17 +41,13 @@ class IsEscaper(Protocol[T]):
     name: Final[str]
     use_isolating: Final[bool | None]
 
-    def select(self, message_id: str, **kwargs: object) -> bool:
-        ...
+    def select(self, message_id: str, **kwargs: object) -> bool: ...
 
-    def escape(self, unescaped: str, /) -> T:
-        ...
+    def escape(self, unescaped: str, /) -> T: ...
 
-    def mark_escaped(self, value: str, /) -> T:
-        ...
+    def mark_escaped(self, value: str, /) -> T: ...
 
-    def join(self, parts: Sequence[T], /) -> T:
-        ...
+    def join(self, parts: Sequence[T], /) -> T: ...
 
 
 @dataclass(frozen=True)

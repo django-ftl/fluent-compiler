@@ -431,14 +431,16 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
         """,
             self.locale,
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 errors.append(FluentReferenceError('Unknown function: MISSING'))
                 return 'MISSING()'
         """,
-        ),
+            ),
+        )
         self.assertEqual(errs, [("foo", FluentReferenceError("Unknown function: MISSING"))])
 
     def test_function_call_with_bad_keyword_arg(self):
@@ -454,14 +456,16 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
             self.locale,
             functions={"MYFUNC": MYFUNC},
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 errors.append(TypeError('MYFUNC() got an unexpected keyword argument \\'kw2\\''))
                 return handle_output(MYFUNC(NUMBER(123)), locale, errors)
         """,
-        ),
+            ),
+        )
         self.assertEqual(len(errs), 1)
         self.assertEqual(errs[0][0], "foo")
         self.assertEqual(type(errs[0][1]), TypeError)
@@ -477,14 +481,16 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
             self.locale,
             functions={"MYFUNC": MYFUNC},
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 errors.append(TypeError('MYFUNC() takes 0 positional arguments but 1 were given'))
                 return handle_output(MYFUNC(), locale, errors)
         """,
-        ),
+            ),
+        )
         self.assertEqual(len(errs), 1)
         self.assertEqual(errs[0][0], "foo")
         self.assertEqual(type(errs[0][1]), TypeError)
@@ -502,13 +508,15 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
             self.locale,
             functions={"MYFUNC": MYFUNC},
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 return handle_output(MYFUNC(), locale, errors)
         """,
-        ),
+            ),
+        )
         self.assertEqual(
             errs,
             [
@@ -532,14 +540,16 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
             self.locale,
             functions={"MYFUNC": MYFUNC},
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 errors.append(TypeError('MYFUNC() got an unexpected keyword argument \\'other\\''))
                 return handle_output(MYFUNC(), locale, errors)
         """,
-        ),
+            ),
+        )
         self.assertEqual(len(errs), 1)
         self.assertEqual(type(errs[0][1]), TypeError)
         self.assertEqual(errs[0][1].args[0], "MYFUNC() got an unexpected keyword argument 'other'")
@@ -555,13 +565,15 @@ class TestCompiler(CompilerTestMixin, UseConcatJoinMixin, unittest.TestCase):
             self.locale,
             functions={"MYFUNC": MYFUNC},
         )
-        self.assertCodeEqual(
-            code,
-            """
+        (
+            self.assertCodeEqual(
+                code,
+                """
             def foo(message_args, errors):
                 return handle_output(MYFUNC(**{'non-identifier-name': 'x'}), locale, errors)
         """,
-        ),
+            ),
+        )
         self.assertEqual(errs, [])
 
     def test_message_with_attrs(self):

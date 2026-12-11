@@ -89,7 +89,7 @@ class TestFluentBundle(unittest.TestCase):
         self.assertEqual(errs, [])
 
     def test_check_messages_duplicate(self):
-        bundle = FluentBundle.from_string("en-US", "foo = Foo\n" "foo = Bar\n")
+        bundle = FluentBundle.from_string("en-US", "foo = Foo\nfoo = Bar\n")
         checks = bundle.check_messages()
         self.assertEqual(
             checks,

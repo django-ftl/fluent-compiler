@@ -1,6 +1,7 @@
 """
 Utilities for doing Python code generation
 """
+
 from __future__ import annotations
 
 import decimal
@@ -8,7 +9,8 @@ import keyword
 import platform
 import re
 from abc import ABC, abstractmethod
-from typing import Callable, Iterable, Protocol, Sequence, Union, runtime_checkable
+from collections.abc import Callable, Iterable, Sequence
+from typing import Protocol, Union, runtime_checkable
 
 from . import ast_compat as py_ast
 from .ast_compat import DEFAULT_AST_ARGS, DEFAULT_AST_ARGS_ADD, DEFAULT_AST_ARGS_ARGUMENTS, DEFAULT_AST_ARGS_MODULE
@@ -278,8 +280,7 @@ class Statement(CodeGenAst):
 
 @runtime_checkable
 class SupportsNameAssignment(Protocol):
-    def has_assignment_for_name(self, name: str) -> bool:
-        ...
+    def has_assignment_for_name(self, name: str) -> bool: ...
 
 
 class _Assignment(Statement):
@@ -466,7 +467,7 @@ class Return(Statement):
         return py_ast.Return(self.value.as_ast(), **DEFAULT_AST_ARGS)
 
     def __repr__(self):
-        return f"Return({repr(self.value)}"
+        return f"Return({self.value!r}"
 
 
 class If(Statement):
@@ -586,7 +587,7 @@ class String(Expression):
         )
 
     def __repr__(self):
-        return f"String({repr(self.string_value)})"
+        return f"String({self.string_value!r})"
 
     def __eq__(self, other: object):
         return isinstance(other, String) and other.string_value == self.string_value
@@ -595,7 +596,7 @@ class String(Expression):
 class Number(Expression):
     child_elements = []
 
-    def __init__(self, number: int | float | decimal.Decimal):
+    def __init__(self, number: float | decimal.Decimal):
         self.number = number
         self.type = type(number)
 
@@ -603,7 +604,7 @@ class Number(Expression):
         return py_ast.Constant(self.number, **DEFAULT_AST_ARGS)
 
     def __repr__(self):
-        return f"Number({repr(self.number)})"
+        return f"Number({self.number!r})"
 
 
 class List(Expression):
@@ -730,7 +731,7 @@ class VariableReference(Expression):
         return type(other) is type(self) and other.name == self.name
 
     def __repr__(self):
-        return f"VariableReference({repr(self.name)})"
+        return f"VariableReference({self.name!r})"
 
 
 class FunctionCall(Expression):
@@ -781,7 +782,7 @@ class FunctionCall(Expression):
             # branch. However, to be on the safe side, and to produce AST that
             # decompiles to something more recognisably correct, we pretend this
             # is necessary).
-            kwarg_pairs = list(sorted(self.kwargs.items()))
+            kwarg_pairs = sorted(self.kwargs.items())
             kwarg_names, kwarg_values = [k for k, _ in kwarg_pairs], [v for _, v in kwarg_pairs]
             return py_ast.Call(
                 func=py_ast.Name(id=self.function_name, ctx=py_ast.Load(), **DEFAULT_AST_ARGS),
@@ -841,7 +842,7 @@ class MethodCall(Expression):
         )
 
     def __repr__(self):
-        return f"MethodCall({repr(self.obj)}, {repr(self.method_name)}, {repr(self.args)})"
+        return f"MethodCall({self.obj!r}, {self.method_name!r}, {self.args!r})"
 
 
 class DictLookup(Expression):

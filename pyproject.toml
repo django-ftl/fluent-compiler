@@ -68,14 +68,9 @@ namespaces = false
 version = {attr = "fluent_compiler.__version__"}
 
 
-[tool.black]
-line-length = 120
-# required-version = '22.3.0' # see https://github.com/psf/black/issues/2493
-target-version = ['py39']
-
 [tool.ruff]
 line-length = 120
-target-version = 'py38'
+target-version = 'py311'
 
 
 [tool.ruff.lint]

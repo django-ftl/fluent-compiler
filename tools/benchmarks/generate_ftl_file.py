@@ -56,7 +56,7 @@ def parse_config() -> Config:
 
 def generate_file(config: Config) -> None:
     with open("/usr/share/dict/words") as dictionary_file:
-        all_words = [line.strip() for line in dictionary_file.readlines()]
+        all_words = [line.strip() for line in dictionary_file]
 
     with open(config.filename, "w") as outfile:
         outfile.write(serialize(_generate_resource(config, all_words)))
