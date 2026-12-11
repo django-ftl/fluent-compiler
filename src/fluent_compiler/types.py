@@ -4,14 +4,13 @@ import warnings
 from dataclasses import dataclass
 from datetime import date, datetime, tzinfo
 from decimal import Decimal
-from typing import Any, Literal, Self, get_args, overload
+from enum import StrEnum
+from typing import Any, Literal, Self, TypeAlias, get_args, overload
 
 import pytz
 from babel.core import Locale
 from babel.dates import format_date, format_time, get_datetime_format, get_timezone
 from babel.numbers import NumberPattern, get_currency_name, get_currency_unit_pattern, parse_pattern
-
-from .compat import StrEnum, TypeAlias
 
 
 class FormatStyle(StrEnum):
@@ -26,21 +25,25 @@ class CurrencyDisplay(StrEnum):
     NAME = "name"
 
 
-DateStyle: TypeAlias = Literal[
-    "full",
-    "long",
-    "medium",
-    "short",
-    None,
-]
+DateStyle: TypeAlias = (
+    Literal[
+        "full",
+        "long",
+        "medium",
+        "short",
+    ]
+    | None
+)
 
-TimeStyle: TypeAlias = Literal[
-    "full",
-    "long",
-    "medium",
-    "short",
-    None,
-]
+TimeStyle: TypeAlias = (
+    Literal[
+        "full",
+        "long",
+        "medium",
+        "short",
+    ]
+    | None
+)
 
 
 # Backwards compat constants in case anyone is importing these
@@ -54,8 +57,8 @@ CURRENCY_DISPLAY_CODE = CurrencyDisplay.CODE
 CURRENCY_DISPLAY_NAME = CurrencyDisplay.NAME
 CURRENCY_DISPLAY_OPTIONS: set[CurrencyDisplay] = set(CurrencyDisplay)
 
-DATE_STYLE_OPTIONS: set[str | None] = set(get_args(DateStyle))
-TIME_STYLE_OPTIONS: set[str | None] = set(get_args(TimeStyle))
+DATE_STYLE_OPTIONS: set[str | None] = set(get_args(get_args(DateStyle)[0])) | {None}
+TIME_STYLE_OPTIONS: set[str | None] = set(get_args(get_args(TimeStyle)[0])) | {None}
 
 
 class FluentType:

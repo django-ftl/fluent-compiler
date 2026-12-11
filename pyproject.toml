@@ -74,11 +74,28 @@ target-version = 'py311'
 
 
 [tool.ruff.lint]
-ignore = ["E501","E731"]
 extend-select = [
   "UP",  # enable pyupgrade
   "I",  # enable isort
   "FLY",  # enable flynt
+]
+ignore = [
+  # E501 `Line too long`:
+  # mostly ruff formats this for us, so the occasional
+  # long line for specific reasons can be tolerated
+  "E501",
+  # E731 `Lambda assignment`:
+  # We ignore PEP8 here because this idiom is occasionally useful.
+  "E731",
+  # SIM103 `Return the condition directly`:
+  # This rule, if applied, sometimes rewrites functions that return
+  # booleans to make them more concise but less clear or less symmetric,
+  # so it is disabled globally to leave the matter to developer taste.
+  "SIM103",
+  # SIM102 `Use a single `if` statement instead of nested `if` statements`:
+  # While generally helpful, it can make code harder to read if applied
+  # blindly, so disabled.
+  "SIM102",
 ]
 
 [tool.ruff.lint.isort]

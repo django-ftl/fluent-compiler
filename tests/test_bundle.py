@@ -52,7 +52,7 @@ class TestFluentBundle(unittest.TestCase):
 
     def test_format_args(self):
         bundle = FluentBundle.from_string("en-US", "foo = Foo")
-        val, errs = bundle.format("foo")
+        val, _errs = bundle.format("foo")
         self.assertEqual(val, "Foo")
 
         val, _errs = bundle.format("foo", {})
@@ -169,7 +169,7 @@ class TestFluentBundle(unittest.TestCase):
 
         class BadType(FluentNumber, int):
             def format(self, locale):
-                1 / 0
+                1 / 0  # noqa: B018
 
         for filename, msg_id, line_number in [
             ("firstfile.ftl", "foo", 2),

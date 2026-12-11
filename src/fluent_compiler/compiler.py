@@ -9,7 +9,7 @@ import decimal
 from collections.abc import Callable, Generator, Iterable, Mapping, Sequence
 from dataclasses import dataclass, field
 from functools import singledispatch
-from typing import Any, ContextManager, TypeGuard, Union
+from typing import Any, TypeGuard
 
 import babel
 import babel.plural
@@ -99,7 +99,7 @@ class CurrentEnvironment:
     escaper: RegisteredEscaper | NullEscaper = field(default_factory=lambda: null_escaper)
 
 
-NumberType: TypeAlias = Union[float, decimal.Decimal]
+NumberType: TypeAlias = float | decimal.Decimal
 
 PluralFormFunc: TypeAlias = Callable[[NumberType], str | None]
 
@@ -149,7 +149,8 @@ class CompilerEnvironment:
     def modified_for_term_reference(
         self,
         term_args: dict[str, codegen.CodeGenAst] | None = None,
-    ) -> ContextManager[CompilerEnvironment]:
+    ) -> contextlib.AbstractContextManager[CompilerEnvironment]:
+
         return self.modified(term_args=term_args if term_args is not None else {})
 
     def should_use_isolating(self) -> bool:
@@ -212,7 +213,7 @@ def compile_messages(
         else:
             filename = "<string>"
         code_obj = compile(module_ast, filename, "exec")
-        exec(code_obj, module_globals)
+        exec(code_obj, module_globals)  # noqa: S102
 
     message_functions = {}
     for key, val in message_mapping.items():
@@ -278,7 +279,7 @@ def _format_junk_annotation(ftl_resource: FtlResource, annotation: fl_ast.Annota
     )
 
 
-TermOrMessage: TypeAlias = Union[fl_ast.Message, fl_ast.Term]
+TermOrMessage: TypeAlias = fl_ast.Message | fl_ast.Term
 
 
 def messages_to_module(
@@ -809,9 +810,8 @@ def compile_term(
         compiler_env.add_current_message_error(error)
         return make_fluent_none(term_id, block.scope)
     else:
-        with compiler_env.modified(escaper=new_escaper):
-            with compiler_env.modified_for_term_reference(term_args=term_args):
-                return compile_expr(term.value, block, compiler_env)
+        with compiler_env.modified(escaper=new_escaper), compiler_env.modified_for_term_reference(term_args=term_args):
+            return compile_expr(term.value, block, compiler_env)
 
 
 @compile_expr.register(fl_ast.TermReference)

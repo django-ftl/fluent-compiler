@@ -10,7 +10,7 @@ import platform
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Callable, Iterable, Sequence
-from typing import Protocol, Union, runtime_checkable
+from typing import Protocol, runtime_checkable
 
 from . import ast_compat as py_ast
 from .ast_compat import DEFAULT_AST_ARGS, DEFAULT_AST_ARGS_ADD, DEFAULT_AST_ARGS_ARGUMENTS, DEFAULT_AST_ARGS_MODULE
@@ -116,7 +116,7 @@ class CodeGenAstList(ABC):
     child_elements: list[str] = NotImplemented
 
 
-CodeGenAstType: TypeAlias = Union[CodeGenAst, CodeGenAstList]
+CodeGenAstType: TypeAlias = CodeGenAst | CodeGenAstList
 
 
 class Scope:
@@ -284,7 +284,7 @@ class SupportsNameAssignment(Protocol):
 
 
 class _Assignment(Statement):
-    child_elements = ["value"]
+    child_elements = ("value",)
 
     def __init__(self, name: str, value: Expression):
         self.name = name
@@ -304,7 +304,7 @@ class _Assignment(Statement):
 
 
 class Block(CodeGenAstList):
-    child_elements = ["statements"]
+    child_elements = ("statements",)
 
     def __init__(self, scope: Scope, parent_block: Block | None = None):
         self.scope = scope
@@ -395,7 +395,7 @@ class Module(Block, CodeGenAst):
 
 
 class Function(Scope, Statement):
-    child_elements = ["body"]
+    child_elements = ("body",)
 
     def __init__(
         self,
@@ -458,7 +458,7 @@ class Function(Scope, Statement):
 
 
 class Return(Statement):
-    child_elements = ["value"]
+    child_elements = ("value",)
 
     def __init__(self, value: Expression):
         self.value = value
@@ -471,7 +471,7 @@ class Return(Statement):
 
 
 class If(Statement):
-    child_elements = ["if_blocks", "conditions", "else_block"]
+    child_elements = ("if_blocks", "conditions", "else_block")
 
     def __init__(self, parent_scope: Scope, parent_block: Block | None = None):
         # We model a "compound if statement" as a list of if blocks
@@ -521,7 +521,7 @@ class If(Statement):
 
 
 class Try(Statement):
-    child_elements = ["catch_exceptions", "try_block", "except_block", "else_block"]
+    child_elements = ("catch_exceptions", "try_block", "except_block", "else_block")
 
     def __init__(self, catch_exceptions: Sequence[Expression], parent_scope: Scope):
         self.catch_exceptions = catch_exceptions
@@ -572,7 +572,7 @@ class Expression(CodeGenAst):
 
 
 class String(Expression):
-    child_elements = []
+    child_elements = ()
 
     type = str
 
@@ -594,7 +594,7 @@ class String(Expression):
 
 
 class Number(Expression):
-    child_elements = []
+    child_elements = ()
 
     def __init__(self, number: float | decimal.Decimal):
         self.number = number
@@ -608,7 +608,7 @@ class Number(Expression):
 
 
 class List(Expression):
-    child_elements = ["items"]
+    child_elements = ("items",)
 
     def __init__(self, items):
         self.items = items
@@ -619,7 +619,7 @@ class List(Expression):
 
 
 class Dict(Expression):
-    child_elements = ["pairs"]
+    child_elements = ("pairs",)
 
     def __init__(self, pairs: Sequence[tuple[Expression, Expression]]):
         self.pairs = pairs
@@ -634,7 +634,7 @@ class Dict(Expression):
 
 
 class StringJoinBase(Expression):
-    child_elements = ["parts"]
+    child_elements = ("parts",)
 
     type = str
 
@@ -712,7 +712,7 @@ else:
 
 
 class VariableReference(Expression):
-    child_elements = []
+    child_elements = ()
 
     def __init__(self, name: str, scope: Scope):
         if not scope.is_name_in_use(name):
@@ -735,7 +735,7 @@ class VariableReference(Expression):
 
 
 class FunctionCall(Expression):
-    child_elements = ["args", "kwargs"]
+    child_elements = ("args", "kwargs")
 
     def __init__(
         self,
@@ -817,7 +817,7 @@ class FunctionCall(Expression):
 
 
 class MethodCall(Expression):
-    child_elements = ["obj", "args"]
+    child_elements = ("obj", "args")
 
     def __init__(self, obj: Expression, method_name: str, args: Sequence[Expression], expr_type: type = UNKNOWN_TYPE):
         # We can't check method_name because we don't know the type of obj yet.
@@ -846,7 +846,7 @@ class MethodCall(Expression):
 
 
 class DictLookup(Expression):
-    child_elements = ["lookup_obj", "lookup_arg"]
+    child_elements = ("lookup_obj", "lookup_arg")
 
     def __init__(self, lookup_obj: Expression, lookup_arg: Expression, expr_type: type = UNKNOWN_TYPE):
         self.lookup_obj = lookup_obj
@@ -873,7 +873,7 @@ class NoneExpr(Expression):
 
 
 class BinaryOperator(Expression):
-    child_elements = ["left", "right"]
+    child_elements = ("left", "right")
 
     def __init__(self, left: Expression, right: Expression):
         self.left = left

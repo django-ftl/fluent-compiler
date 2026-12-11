@@ -1242,7 +1242,7 @@ html_escaper = SimpleNamespace(
 
 
 class TestCompilerEscaping(CompilerTestMixin, unittest.TestCase):
-    escapers = [html_escaper]
+    escapers = (html_escaper,)
 
     def compile_messages(self, code, **kwargs):
         return compile_messages_to_python(code, self.locale, escapers=self.escapers, **kwargs)
