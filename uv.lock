@@ -134,6 +134,9 @@ dev = [
     { name = "tox" },
     { name = "tox-uv" },
 ]
+lint = [
+    { name = "pre-commit" },
+]
 
 [package.metadata]
 requires-dist = [
@@ -159,6 +162,7 @@ dev = [
     { name = "tox", specifier = ">=4.25.0" },
     { name = "tox-uv", specifier = ">=1.13.1" },
 ]
+lint = [{ name = "pre-commit", specifier = ">=3.5.0" }]
 
 [[package]]
 name = "fluent-runtime"

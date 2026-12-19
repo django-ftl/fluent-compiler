@@ -113,9 +113,11 @@ dev = [
     "ipython>=8.12.3",
     "markdown>=3.0.1",
     "markupsafe>=1.1.1",
-    "pre-commit>=3.5.0",
+    {include-group = "lint"},
     "pytest>=7.4.4",
     "pytest-benchmark>=4.0.0",
     "tox>=4.25.0",
     "tox-uv>=1.13.1",
 ]
+
+lint = ["pre-commit>=3.5.0"]
