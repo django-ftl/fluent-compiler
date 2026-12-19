@@ -59,3 +59,14 @@ Please submit fixes and features by:
 For new features it is often better to open an issue first to see if we
 agree that the feature is a good idea, before spending a lot of time
 implementing it.
+
+GitHub Actions
+--------------
+
+We keep GitHub Actions versions pinned using pinact:
+
+- https://github.com/suzuki-shunsuke/pinact
+
+See also the practices recommended here:
+
+- https://astral.sh/blog/securing-from-supply-chain-attacks
