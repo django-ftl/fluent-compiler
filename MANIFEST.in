@@ -1,10 +1,9 @@
-include *.py
 include *.txt
 include *.rst
 include *.sh
 include *.yaml
-include LICENSE
 include tox.ini
+include uv.lock
 include .editorconfig
 recursive-include docs *.bat
 recursive-include docs *.py

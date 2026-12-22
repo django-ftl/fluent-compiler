@@ -21,18 +21,19 @@ development:
 3. Set up a venv for development. We use `uv <https://docs.astral.sh/uv/>`_ and
    recommend you do the same. With uv, the setup instructions are::
 
-     uv sync
+     uv sync --locked
 
   This will use your default Python version. If you want to use a different
   Python version, instead of the above do this e.g.::
 
-     uv python install 3.10
-     uv venv --python 3.10
-     uv sync
+     uv sync --locked --python 3.11
 
 4. Run the tests::
 
-     pytest
+     uv run --locked pytest
+
+After editing dependencies in ``pyproject.toml``, run ``uv lock`` and commit
+the updated ``uv.lock`` alongside the dependency changes.
 
 If all that is successful, you are in good shape to start developing!
 
